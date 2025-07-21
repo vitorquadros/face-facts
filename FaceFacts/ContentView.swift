@@ -9,6 +9,7 @@ import SwiftUI
 import SwiftData
 
 struct ContentView: View {
+    @Environment(\.modelContext) var modelContext
     @State private var path = [Person]()
     @Query var people: [Person]
     
@@ -21,11 +22,20 @@ struct ContentView: View {
                     }
                 }
             }
+            .navigationTitle("FaceFacts")
+            .navigationDestination(for: Person.self) { person in
+                EditPersonView(person: person)
+            }
+            .toolbar {
+                Button("Add Person", systemImage: "person.fill.badge.plus", action: addPerson)
+            }
         }
-        .navigationTitle("FaceFacts")
-        .navigationDestination(for: Person.self) { person in
-            Text(person.name)
-        }
+    }
+    
+    func addPerson() {
+        let person = Person(name: "", emailAddress: "", details: "")
+        modelContext.insert(person)
+        path.append(person)
     }
 }
 

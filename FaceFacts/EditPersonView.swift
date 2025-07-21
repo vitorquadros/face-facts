@@ -31,6 +31,6 @@ struct EditPersonView: View {
     }
 }
 
-#Preview {
-    EditPersonView(person: Person(name: "Name", emailAddress: "email@test.dev", details: "details"))
-}
+//#Preview {
+//    EditPersonView(person: Person(name: "Name", emailAddress: "email@test.dev", details: "details"))
+//}
