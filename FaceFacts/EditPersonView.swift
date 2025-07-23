@@ -34,12 +34,13 @@ struct EditPersonView: View {
             Section("Where did you meet them?") {
                 Picker("Met at", selection: $person.metAt) {
                     Text("Unkown event")
+                        .tag(Optional<Event>.none)
                     
                     if events.isEmpty == false {
                         Divider()
                         
                         ForEach(events) {event in
-                            Text(event.name)
+                            Text(event.name).tag(Optional(event))
                         }
                     }
                 }
@@ -53,11 +54,15 @@ struct EditPersonView: View {
         }
         .navigationTitle("Edit person")
         .navigationBarTitleDisplayMode(.inline)
+        .navigationDestination(for: Event.self, destination: { event in
+            EditEventView(event: event)
+        })
     }
     
     func addEvent() {
         let event = Event(name: "", location: "")
         modelContext.insert(event)
+        navigationPath.append(event)
     }
 }
 
