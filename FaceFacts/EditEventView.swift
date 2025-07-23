@@ -6,15 +6,11 @@
 //
 
 import SwiftUI
-import SwiftData
 
 struct EditEventView: View {
-    @Bindable var event: Event
+@Bindable var event: Event
     
-    @Query(sort: [
-        SortDescriptor(\Event.name),
-        SortDescriptor(\Event.location)
-    ]) var events: [Event]
+    
     
     var body: some View {
         Form {
