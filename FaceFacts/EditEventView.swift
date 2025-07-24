@@ -25,5 +25,11 @@ struct EditEventView: View {
 }
 
 //#Preview {
-//    EditEventView()
+//    do {
+//        let previewer = try Previewer()
+//        EditEventView(event: previewer.event)
+//            .modelContainer(previewer.container)
+//    } catch {
+//        Text("Error: \(error.localizedDescription)")
+//    }
 //}

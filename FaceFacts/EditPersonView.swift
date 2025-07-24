@@ -67,5 +67,9 @@ struct EditPersonView: View {
 }
 
 //#Preview {
-//    EditPersonView(person: Person(name: "Name", emailAddress: "email@test.dev", details: "details"))
+//        let previewer = try? Previewer()
+//        
+//         return EditPersonView(
+//            navigationPath: .constant(NavigationPath()), person: previewer!.person
+//        ).modelContainer(previewer!.container)
 //}

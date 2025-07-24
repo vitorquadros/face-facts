@@ -43,6 +43,12 @@ struct PeopleView: View {
     }
 }
 
-#Preview {
-    PeopleView()
-}
+//#Preview {
+//    do {
+//        let previewer = try Previewer()
+//        PeopleView()
+//            .modelContainer(previewer.container)
+//    } catch {
+//        Text("Error: \(error.localizedDescription)")
+//    }
+//}

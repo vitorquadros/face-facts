@@ -48,6 +48,12 @@ struct ContentView: View {
     
 }
 
-#Preview {
-    ContentView()
-}
+//#Preview {
+//    do {
+//        let previewer = try Previewer()
+//        ContentView()
+//            .modelContainer(previewer.container)
+//    } catch {
+//        Text("Error: \(error.localizedDescription)")
+//    }
+//}
